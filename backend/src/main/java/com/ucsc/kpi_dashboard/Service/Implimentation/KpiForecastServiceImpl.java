@@ -3,6 +3,7 @@ package com.ucsc.kpi_dashboard.Service.Implimentation;
 import com.ucsc.kpi_dashboard.Model.Kpi;
 import com.ucsc.kpi_dashboard.Model.KpiForecast;
 import com.ucsc.kpi_dashboard.Payload.Dto.KpiForecastRequestDto;
+import com.ucsc.kpi_dashboard.Payload.Dto.KpiForecastResponseDto;
 import com.ucsc.kpi_dashboard.Repository.KpiForecastRepository;
 import com.ucsc.kpi_dashboard.Repository.KpiRepository;
 import com.ucsc.kpi_dashboard.Service.KpiForecastService;
@@ -51,5 +52,24 @@ public class KpiForecastServiceImpl implements KpiForecastService {
                 }).toList();
 
         return kpiForecastRepository.saveAll(forecasts);
+    }
+
+    @Override
+    @Transactional(readOnly = true)
+    public List<KpiForecastResponseDto> getForecastsByKpiId(UUID kpiId) {
+
+        return kpiForecastRepository
+                .findByKpi_IdOrderByForecastDateAsc(kpiId)
+                .stream()
+                .map(forecast -> new KpiForecastResponseDto(
+                        forecast.getKpi().getId(),
+                        forecast.getForecastDate(),
+                        forecast.getForecastValue(),
+                        forecast.getLowerBound(),
+                        forecast.getUpperBound(),
+                        forecast.getModelName(),
+                        forecast.getGeneratedAt()
+                ))
+                .toList();
     }
 }
