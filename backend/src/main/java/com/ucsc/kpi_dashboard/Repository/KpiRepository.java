@@ -11,4 +11,6 @@ public interface KpiRepository
         extends JpaRepository<Kpi, UUID> {
 
     List<Kpi> findByStatusNot(ActiveStatus status);
+
+    List<Kpi> findByStatus(ActiveStatus status);
 }

@@ -192,3 +192,46 @@ def calculate_kpi_performance_task(self, kpi_id):
     except Exception as exc:
         print(f"Performance calculation failed for KPI {kpi_id}: {exc}")
         raise
+
+def fetch_active_kpi_ids():
+    url = f"{SPRING_BOOT_URL}/api/kpis/active/ids"
+
+    response = requests.get(url, timeout=30)
+    response.raise_for_status()
+
+    return response.json()
+
+@celery_app.task(
+    bind=True,
+    name="tasks.nightly_retraining_task"
+)
+def nightly_retraining_task(self):
+    print("Starting nightly KPI forecast retraining...")
+
+    kpi_ids = fetch_active_kpi_ids()
+
+    print(f"Found {len(kpi_ids)} active KPIs.")
+
+    queued_count = 0
+    failed_count = 0
+
+    for kpi_id in kpi_ids:
+        try:
+            forecast_kpi_task.delay(kpi_id, periods=3)
+            queued_count += 1
+            print(f"Queued forecasting for KPI: {kpi_id}")
+
+        except Exception as exc:
+            failed_count += 1
+            print(f"Failed to queue KPI {kpi_id}: {exc}")
+
+    result = {
+        "status": "COMPLETED",
+        "total_active_kpis": len(kpi_ids),
+        "queued_count": queued_count,
+        "failed_count": failed_count
+    }
+
+    print(f"Nightly retraining batch completed: {result}")
+
+    return result
