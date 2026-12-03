@@ -8,6 +8,7 @@
         <sourceTestOutputDir name="target/generated-test-sources/test-annotations" />
         <outputRelativeToContentRoot value="true" />
         <module name="api-gateway" />
+        <module name="insight-service" />
       </profile>
       <profile name="Annotation profile for external-data-service" enabled="true">
         <sourceOutputDir name="target/generated-sources/annotations" />
@@ -25,6 +26,7 @@
     <option name="ADDITIONAL_OPTIONS_OVERRIDE">
       <module name="api-gateway" options="-parameters" />
       <module name="external-data-service" options="-parameters" />
+      <module name="insight-service" options="-parameters" />
       <module name="kpi-dashboard" options="-parameters" />
     </option>
   </component>
