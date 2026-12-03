@@ -38,7 +38,7 @@ public class FredConnector implements ExternalDataConnector {
     }
 
     @Override
-    public List<ExternalDataIndicatorResponse> getData(String indicatorCode, LocalDate startDate, LocalDate endDate) {
+    public List<ExternalDataIndicatorResponse> getData(String indicatorCode, String countryCode, LocalDate startDate, LocalDate endDate) {
 
         if (apiKey == null || apiKey.isBlank()) {
             throw new ExternalDataException(
@@ -75,7 +75,8 @@ public class FredConnector implements ExternalDataConnector {
 
             return parseResponse(
                     response,
-                    indicatorCode
+                    indicatorCode,
+                    countryCode
             );
         } catch (Exception e) {
 
@@ -86,7 +87,7 @@ public class FredConnector implements ExternalDataConnector {
         }
     }
 
-    private List<ExternalDataIndicatorResponse> parseResponse(String response, String indicatorCode) throws Exception {
+    private List<ExternalDataIndicatorResponse> parseResponse(String response, String indicatorCode, String countryCode) throws Exception {
         if (response == null || response.isBlank()) {
             return List.of();
         }
@@ -118,10 +119,12 @@ public class FredConnector implements ExternalDataConnector {
                             provider(),
                             indicatorCode,
                             indicatorCode,
+                            countryCode,
                             LocalDate.parse(dateText),
                             Double.parseDouble(valueText),
                             null,
-                            "FRED"
+                            "FRED",
+                            null
                     )
             );
         }

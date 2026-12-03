@@ -52,7 +52,10 @@ external-data-service:
   fred:
     api-key: value
 
-
+external-data:
+  refresh:
+    enabled: true
+    country-code: LKA
 
 management:
   endpoints:

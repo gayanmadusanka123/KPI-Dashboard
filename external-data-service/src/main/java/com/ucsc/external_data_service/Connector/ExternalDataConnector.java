@@ -11,6 +11,7 @@ public interface ExternalDataConnector {
 
     List<ExternalDataIndicatorResponse> getData (
             String indicatorCode,
+            String countryCode,
             LocalDate startDate,
             LocalDate endDate
     );

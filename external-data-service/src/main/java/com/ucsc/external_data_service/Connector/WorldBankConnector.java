@@ -1,6 +1,7 @@
 package com.ucsc.external_data_service.Connector;
 
 import com.ucsc.external_data_service.Dto.ExternalDataIndicatorResponse;
+import com.ucsc.external_data_service.Entity.ObservationFrequency;
 import com.ucsc.external_data_service.Exception.ExternalDataException;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Component;
@@ -26,7 +27,7 @@ public class WorldBankConnector implements ExternalDataConnector{
     }
 
     @Override
-    public List<ExternalDataIndicatorResponse> getData(String indicatorCode, LocalDate startDate, LocalDate endDate) {
+    public List<ExternalDataIndicatorResponse> getData(String indicatorCode, String countryCode, LocalDate startDate, LocalDate endDate) {
         try{
            String response = restClient
                    .get()
@@ -34,7 +35,7 @@ public class WorldBankConnector implements ExternalDataConnector{
                            .scheme("https")
                            .host("api.worldbank.org")
                            .path(
-                                   "/v2/country/WLD/" +
+                                   "/v2/country/{countryCode}/" +
                                            "indicator/{indicator}"
                            )
                            .queryParam(
@@ -45,24 +46,26 @@ public class WorldBankConnector implements ExternalDataConnector{
                            )
                                    .queryParam("format","json")
                                    .queryParam("per_page",1000)
-                                   .build(indicatorCode)
+                                   .build(countryCode, indicatorCode)
                            ).retrieve()
                    .body(String.class);
 
            return parseResponse(
-                   response
-                   ,indicatorCode,
-                   startDate,endDate
+                   response,
+                   indicatorCode,
+                   countryCode,
+                   startDate,
+                   endDate
            );
         }catch (Exception e){
             throw new ExternalDataException(
                     "World Bank request failes for indicator" +
-                            indicatorCode,e
+                            indicatorCode + " and country " + countryCode,e
             );
         }
     }
 
-    private List<ExternalDataIndicatorResponse> parseResponse(String response, String indicatorCode, LocalDate startDate, LocalDate endDate) throws  Exception {
+    private List<ExternalDataIndicatorResponse> parseResponse(String response, String indicatorCode, String countryCode, LocalDate startDate, LocalDate endDate) throws  Exception {
         if(response == null || response.isBlank()){
             return List.of();
         }
@@ -101,10 +104,12 @@ public class WorldBankConnector implements ExternalDataConnector{
                             provider(),
                             indicatorCode,
                             indicatorCode,
+                            countryCode,
                             observationDate,
                             valueNode.asDouble(),
                             "percentage",
-                            "World Bank"
+                            "World Bank",
+                            ObservationFrequency.ANNUAL
                             )
             );
         }
