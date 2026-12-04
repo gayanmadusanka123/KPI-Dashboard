@@ -115,10 +115,12 @@ public class WorldBankConnector implements ExternalDataConnector{
         }
 
         return responses;
-
-
-
-
-
     }
 }
+
+
+//endpoint
+//GDP Growth   -> GET http://localhost:8082/api/external-data/indicators?provider=WORLD_BANK&indicatorCode=NY.GDP.MKTP.KD.ZG&countryCode=LKA&startDate=2020-01-01&endDate=2025-12-31
+//Inflation    -> GET http://localhost:8082/api/external-data/indicators?provider=WORLD_BANK&indicatorCode=FP.CPI.TOTL.ZG&countryCode=LKA&startDate=2020-01-01&endDate=2025-12-31
+//Unemployment -> GET http://localhost:8082/api/external-data/indicators?provider=WORLD_BANK&indicatorCode=SL.UEM.TOTL.ZS&countryCode=LKA&startDate=2020-01-01&endDate=2025-12-31
+//DELETE http://localhost:8082/api/external-data/cache

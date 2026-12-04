@@ -50,7 +50,7 @@ server:
 
 external-data-service:
   fred:
-    api-key: value
+    api-key: ${FRED_API_KEY}
 
 external-data:
   refresh:
