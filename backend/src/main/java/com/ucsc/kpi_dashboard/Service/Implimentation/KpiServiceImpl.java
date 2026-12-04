@@ -1,14 +1,17 @@
 package com.ucsc.kpi_dashboard.Service.Implimentation;
 
+import com.ucsc.kpi_dashboard.Domain.ActiveStatus;
 import com.ucsc.kpi_dashboard.Domain.KpiTypes;
 import com.ucsc.kpi_dashboard.Exeptions.UserException;
 import com.ucsc.kpi_dashboard.Mapper.KpiProfileMapper;
 import com.ucsc.kpi_dashboard.Mapper.KpiValueMapper;
+import com.ucsc.kpi_dashboard.Model.Kpi;
 import com.ucsc.kpi_dashboard.Model.KpiProfile;
 import com.ucsc.kpi_dashboard.Model.KpiValues;
 import com.ucsc.kpi_dashboard.Payload.Dto.KpiProfileDto;
 import com.ucsc.kpi_dashboard.Payload.Dto.KpiValueDto;
 import com.ucsc.kpi_dashboard.Repository.KpiProfileRepository;
+import com.ucsc.kpi_dashboard.Repository.KpiRepository;
 import com.ucsc.kpi_dashboard.Repository.KpiValuesRepository;
 import com.ucsc.kpi_dashboard.Service.KPIService;
 import com.ucsc.kpi_dashboard.Util.KpiCalculator;
@@ -17,6 +20,7 @@ import org.springframework.stereotype.Service;
 
 import java.time.LocalDate;
 import java.util.List;
+import java.util.UUID;
 
 @Service
 @RequiredArgsConstructor
@@ -25,6 +29,8 @@ public class KpiServiceImpl implements KPIService {
     private final KpiProfileRepository kpiProfileRepository;
     private final KpiValuesRepository kpiValuesRepository;
     private final KpiCalculator kpiCalculator;
+
+    private final KpiRepository kpiRepository;
 
     @Override
     public List<KpiProfileDto> getAllKpiProfiles() {
@@ -74,5 +80,13 @@ public class KpiServiceImpl implements KPIService {
                     return KpiValueMapper.toDto(kpiValues, calculationResult.status(), calculationResult.normalizedScore());
                 }
         ).toList();
+    }
+
+    @Override
+    public List<UUID> getActiveKpiIds() {
+        return kpiRepository.findByStatus(ActiveStatus.ACTIVE)
+                .stream()
+                .map(Kpi::getId)
+                .toList();
     }
 }

@@ -7,6 +7,7 @@ import com.ucsc.kpi_dashboard.Payload.Dto.KpiValueDto;
 
 import java.time.LocalDate;
 import java.util.List;
+import java.util.UUID;
 
 public interface KPIService {
 
@@ -14,4 +15,6 @@ public interface KPIService {
     KpiProfileDto getKpiProfileByType(KpiTypes kpiTypes) throws UserException;
     KpiValueDto saveKpiValue(KpiTypes kpiTypes, double actualValue, LocalDate date) throws UserException;
     List<KpiValueDto> getValueByType(KpiTypes kpiTypes) throws UserException;
+
+    List<UUID> getActiveKpiIds();
 }

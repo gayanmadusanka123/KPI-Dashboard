@@ -9,7 +9,18 @@ import java.util.Optional;
 
 public interface ExternalIndicatorRepository extends JpaRepository<ExternalIndicators, Long> {
 
-    Optional<ExternalIndicators> findByProviderAndIndicatorCodeAndObservationDate(String provider, String indicatorCode, LocalDate observationDate);
+    Optional<ExternalIndicators>
+    findByProviderAndIndicatorCodeAndCountryCodeAndObservationDate(
+            String provider,
+            String indicatorCode,
+            String countryCode,
+            LocalDate observationDate);
 
-    List<ExternalIndicators> findByProviderAndIndicatorCodeAndObservationDateBetweenOrderByObservationDateAsc(String provider, String indicatorCode, LocalDate startDate, LocalDate endDate);
+    List<ExternalIndicators>
+    findByProviderAndIndicatorCodeAndCountryCodeAndObservationDateBetweenOrderByObservationDateAsc(
+            String provider,
+            String indicatorCode,
+            String countryCode,
+            LocalDate startDate,
+            LocalDate endDate);
 }

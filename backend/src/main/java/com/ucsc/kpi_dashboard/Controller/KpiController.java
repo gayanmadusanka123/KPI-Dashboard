@@ -15,6 +15,7 @@ import org.springframework.web.bind.annotation.*;
 
 import java.time.LocalDate;
 import java.util.List;
+import java.util.UUID;
 
 @RestController
 @RequestMapping("api/kpis")
@@ -73,6 +74,11 @@ public class KpiController {
         int inserted = kpiGenerator.generateAndSave(months);
 
         return ResponseEntity.ok(inserted);
+    }
+
+    @GetMapping("/active/ids")
+    public ResponseEntity<List<UUID>> getActiveKpiIds(){
+        return ResponseEntity.ok(kpiService.getActiveKpiIds());
     }
 
 }

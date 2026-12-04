@@ -22,22 +22,25 @@ public class ExternalDataController {
     public ResponseEntity<List<ExternalDataIndicatorResponse>> getIndicatorData(
             @RequestParam String provider,
             @RequestParam String indicatorCode,
+            @RequestParam String countryCode,
             @RequestParam LocalDate startDate,
             @RequestParam LocalDate endDate
             ){
-        List<ExternalDataIndicatorResponse> externalDataIndicatorResponses = externalDataService.fetchDataAndSave(provider, indicatorCode, startDate, endDate);
+        List<ExternalDataIndicatorResponse> externalDataIndicatorResponses = externalDataService.fetchDataAndSave(provider, indicatorCode, countryCode, startDate, endDate);
 
         return ResponseEntity.ok(externalDataIndicatorResponses);
     }
 
+    @GetMapping("/indicators/stored")
     public ResponseEntity<List<ExternalDataIndicatorResponse>> getStoredData(
             @RequestParam String provider,
             @RequestParam String indicatorCode,
+            @RequestParam String countryCode,
             @RequestParam LocalDate startDate,
             @RequestParam LocalDate endDate
     ){
         return ResponseEntity.ok(
-                externalDataService.getStoredData(provider, indicatorCode, startDate, endDate)
+                externalDataService.getStoredData(provider, indicatorCode, countryCode, startDate, endDate)
         );
     }
 

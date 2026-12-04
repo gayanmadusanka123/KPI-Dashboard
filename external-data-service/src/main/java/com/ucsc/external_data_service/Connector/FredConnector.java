@@ -2,6 +2,7 @@ package com.ucsc.external_data_service.Connector;
 
 import com.ucsc.external_data_service.Dto.ExternalDataIndicatorResponse;
 import com.ucsc.external_data_service.Exception.ExternalDataException;
+import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Component;
 import org.springframework.web.client.RestClient;
@@ -13,7 +14,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 @Component
-
+@Slf4j
 public class FredConnector implements ExternalDataConnector {
 
     private final RestClient restClient;
@@ -38,7 +39,7 @@ public class FredConnector implements ExternalDataConnector {
     }
 
     @Override
-    public List<ExternalDataIndicatorResponse> getData(String indicatorCode, LocalDate startDate, LocalDate endDate) {
+    public List<ExternalDataIndicatorResponse> getData(String indicatorCode, String countryCode, LocalDate startDate, LocalDate endDate) {
 
         if (apiKey == null || apiKey.isBlank()) {
             throw new ExternalDataException(
@@ -75,9 +76,17 @@ public class FredConnector implements ExternalDataConnector {
 
             return parseResponse(
                     response,
-                    indicatorCode
+                    indicatorCode,
+                    countryCode
             );
         } catch (Exception e) {
+
+            log.error(
+                    "FRED request failed for series {} and country {}",
+                    indicatorCode,
+                    countryCode,
+                    e
+            );
 
             throw new ExternalDataException(
                     "FRED request failed for series " +
@@ -86,7 +95,7 @@ public class FredConnector implements ExternalDataConnector {
         }
     }
 
-    private List<ExternalDataIndicatorResponse> parseResponse(String response, String indicatorCode) throws Exception {
+    private List<ExternalDataIndicatorResponse> parseResponse(String response, String indicatorCode, String countryCode) throws Exception {
         if (response == null || response.isBlank()) {
             return List.of();
         }
@@ -94,7 +103,7 @@ public class FredConnector implements ExternalDataConnector {
         JsonNode root = objectMapper.readTree(response);
         JsonNode observations = root.get("observations");
 
-        if (!observations.isArray()) {
+        if (observations == null || !observations.isArray()) {
             return List.of();
         }
 
@@ -118,10 +127,12 @@ public class FredConnector implements ExternalDataConnector {
                             provider(),
                             indicatorCode,
                             indicatorCode,
+                            countryCode,
                             LocalDate.parse(dateText),
                             Double.parseDouble(valueText),
                             null,
-                            "FRED"
+                            "FRED",
+                            null
                     )
             );
         }
@@ -129,3 +140,19 @@ public class FredConnector implements ExternalDataConnector {
         return responses;
     }
 }
+/*
+Country	    Indicator	                        FRED series ID	    Frequency
+Sri Lanka   Inflation (CPI percentage change)	FPCPITOTLZGLKA	    Annual
+US	        Consumer Price Index	            CPIAUCSL	        Monthly
+US	        Federal Funds Effective Rate	    FEDFUNDS	        Monthly
+
+Sri Lanka (LKA)
+- World Bank GDP growth
+- World Bank inflation
+- World Bank unemployment
+- FRED Sri Lanka inflation
+
+United States (USA)
+- FRED CPI
+- FRED Federal Funds Rate
+ */

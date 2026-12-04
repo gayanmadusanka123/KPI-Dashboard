@@ -50,6 +50,8 @@ public class SecurityConfig {
                                 "/api/kpi-actuals/observations/**"
                         ).permitAll()
 
+                        .requestMatchers(HttpMethod.GET, "/api/kpis/active/ids").permitAll()
+
                         .requestMatchers("/api/forecasts/**").permitAll()//temporary to check the forecast
                         .requestMatchers("/api/**").authenticated()
                         .anyRequest().permitAll()

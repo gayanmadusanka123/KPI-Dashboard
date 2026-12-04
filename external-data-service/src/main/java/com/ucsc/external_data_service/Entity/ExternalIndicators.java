@@ -39,6 +39,10 @@ public class ExternalIndicators {
     @Column(nullable = false)
     private String source;
 
+    @Column(length = 3)
+    private String countryCode;
 
-
+    @Enumerated(EnumType.STRING)
+    @Column(length = 20)
+    private ObservationFrequency frequency;
 }
