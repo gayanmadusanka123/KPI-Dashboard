@@ -13,17 +13,17 @@ public class KpiClient {
 
     private final RestClient restClient;
 
-    private String historyUrl;
+    private String baseUrl;
 
     public KpiClient(RestClient.Builder restClientBuilder,
-                               @Value("${kpi.service.kpi}") String historyUrl) {
-        this.restClient = restClientBuilder.baseUrl(historyUrl).build();
+                     @Value("${kpi.service.kpi}") String baseUrl) {
+        this.restClient = restClientBuilder.baseUrl(baseUrl).build();
     }
 
     public List<ActualHistoryClient> getActualHistory(UUID kpiId) {
 
         return restClient.get()
-                .uri("/observations/{kpiId}")
+                .uri("/{kpiId}/metadata")
                 .retrieve()
                 .body(new ParameterizedTypeReference<>() {
                 });
