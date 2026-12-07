@@ -8,6 +8,7 @@ import com.ucsc.kpi_dashboard.Mapper.KpiValueMapper;
 import com.ucsc.kpi_dashboard.Model.Kpi;
 import com.ucsc.kpi_dashboard.Model.KpiProfile;
 import com.ucsc.kpi_dashboard.Model.KpiValues;
+import com.ucsc.kpi_dashboard.Payload.Dto.KpiMetaDataDto;
 import com.ucsc.kpi_dashboard.Payload.Dto.KpiProfileDto;
 import com.ucsc.kpi_dashboard.Payload.Dto.KpiValueDto;
 import com.ucsc.kpi_dashboard.Repository.KpiProfileRepository;
@@ -29,6 +30,7 @@ public class KpiServiceImpl implements KPIService {
     private final KpiProfileRepository kpiProfileRepository;
     private final KpiValuesRepository kpiValuesRepository;
     private final KpiCalculator kpiCalculator;
+    private final KpiRepository kpiRepository;
 
     private final KpiRepository kpiRepository;
 
@@ -83,10 +85,24 @@ public class KpiServiceImpl implements KPIService {
     }
 
     @Override
-    public List<UUID> getActiveKpiIds() {
-        return kpiRepository.findByStatus(ActiveStatus.ACTIVE)
-                .stream()
-                .map(Kpi::getId)
-                .toList();
+    public KpiMetaDataDto getKpiMetaData(UUID kpiId) {
+
+        Kpi kpi = kpiRepository.findById(kpiId).orElseThrow(
+                () -> new RuntimeException("Missing KPI :" + kpiId)
+        );
+
+        return new KpiMetaDataDto(
+                kpi.getId(),
+                kpi.getKpiCode(),
+                kpi.getName(),
+                kpi.getDescription(),
+                kpi.getCategory() != null ? kpi.getCategory().getName() : null,
+                kpi.getDepartment() != null ? kpi.getDepartment().getName() : null,
+                kpi.getMeasurementUnit(),
+                kpi.getReportingFrequency(),
+                kpi.getDirectionOfGood(),
+                kpi.getStatus() != null ? kpi.getStatus().name() : null,
+                kpi.getNotes()
+        );
     }
 }
