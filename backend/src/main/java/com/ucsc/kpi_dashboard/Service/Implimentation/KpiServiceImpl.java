@@ -1,5 +1,6 @@
 package com.ucsc.kpi_dashboard.Service.Implimentation;
 
+import com.ucsc.kpi_dashboard.Domain.ActiveStatus;
 import com.ucsc.kpi_dashboard.Domain.KpiTypes;
 import com.ucsc.kpi_dashboard.Exeptions.UserException;
 import com.ucsc.kpi_dashboard.Mapper.KpiProfileMapper;
@@ -29,6 +30,8 @@ public class KpiServiceImpl implements KPIService {
     private final KpiProfileRepository kpiProfileRepository;
     private final KpiValuesRepository kpiValuesRepository;
     private final KpiCalculator kpiCalculator;
+    private final KpiRepository kpiRepository;
+
     private final KpiRepository kpiRepository;
 
     @Override
