@@ -3,6 +3,7 @@ package com.ucsc.kpi_dashboard.Controller;
 import com.ucsc.kpi_dashboard.Domain.KpiTypes;
 import com.ucsc.kpi_dashboard.Exeptions.UserException;
 import com.ucsc.kpi_dashboard.Model.User;
+import com.ucsc.kpi_dashboard.Payload.Dto.KpiMetaDataDto;
 import com.ucsc.kpi_dashboard.Payload.Dto.KpiProfileDto;
 import com.ucsc.kpi_dashboard.Payload.Dto.KpiValueDto;
 import com.ucsc.kpi_dashboard.Service.KPIService;
@@ -15,6 +16,7 @@ import org.springframework.web.bind.annotation.*;
 
 import java.time.LocalDate;
 import java.util.List;
+import java.util.UUID;
 
 @RestController
 @RequestMapping("api/kpis")
@@ -73,6 +75,18 @@ public class KpiController {
         int inserted = kpiGenerator.generateAndSave(months);
 
         return ResponseEntity.ok(inserted);
+    }
+
+    @GetMapping("/{kpiId}/metadata")
+    public ResponseEntity<KpiMetaDataDto> getKpiMetaData(
+            @PathVariable UUID kpiId,
+            @RequestHeader("Authorization") String jwt) throws UserException {
+        userService.getUserByJwtToken(jwt);
+
+        return ResponseEntity.ok(
+                kpiService.getKpiMetaData(kpiId)
+        );
+
     }
 
 }

@@ -1,0 +1,17 @@
+package com.ucsc.insight_service.Dto;
+
+import java.math.BigDecimal;
+import java.time.LocalDateTime;
+import java.util.UUID;
+
+public record KpiForeCastResponseDto(
+        UUID kpiId,
+        LocalDateTime forecastDate,
+        BigDecimal lowerBound,
+        BigDecimal upperBound,
+        String modelName,
+        LocalDateTime generatedAt
+) {
+
+
+}
