@@ -16,8 +16,8 @@ sys.path.insert(0, os.path.join(BASE_DIR, "synthetic"))
 sys.path.insert(0, os.path.join(BASE_DIR, "app", "core"))
 
 from synthetic.synthetic_generator import generateRecords
-from app.core.preprocessing import clean_time_series
-from app.core.forecasting import forecast_all_kpis
+from app.core.forecasting.preprocessing import clean_time_series
+from app.core.forecasting.forecasting import forecast_all_kpis
 
 SPRING_BOOT_URL = os.getenv(
     "SPRING_BOOT_URL",
