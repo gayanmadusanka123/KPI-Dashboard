@@ -3,6 +3,7 @@ package com.ucsc.kpi_dashboard.Configurations;
 import jakarta.servlet.http.HttpServletRequest;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
+import org.springframework.http.HttpMethod;
 import org.springframework.security.config.annotation.web.builders.HttpSecurity;
 import org.springframework.security.config.annotation.web.configurers.AbstractHttpConfigurer;
 import org.springframework.security.config.http.SessionCreationPolicy;
@@ -27,6 +28,31 @@ public class SecurityConfig {
                 )
                 .authorizeHttpRequests(auth -> auth
                         .requestMatchers("/api/admin/**").hasRole("ADMIN") // specific first
+
+                        // ML service communication
+                        .requestMatchers(
+                                org.springframework.http.HttpMethod.GET,
+                                "/api/performance/inputs/**"
+                        ).permitAll()
+
+                        .requestMatchers(
+                                org.springframework.http.HttpMethod.POST,
+                                "/api/performance/results/batch"
+                        ).permitAll()
+
+                        .requestMatchers(
+                                HttpMethod.POST,
+                                "/api/forecasts/batch"
+                        ).permitAll()
+
+                        .requestMatchers(
+                                HttpMethod.GET,
+                                "/api/kpi-actuals/observations/**"
+                        ).permitAll()
+
+                        .requestMatchers(HttpMethod.GET, "/api/kpis/active/ids").permitAll()
+
+                        .requestMatchers("/api/forecasts/**").permitAll()//temporary to check the forecast
                         .requestMatchers("/api/**").authenticated()
                         .anyRequest().permitAll()
                 )

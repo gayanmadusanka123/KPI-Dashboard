@@ -37,13 +37,14 @@ public class ExternalDataService {
     @Transactional
     @Cacheable(
             cacheNames = "external-indicators",
-            key = "#provider.toUpperCase() + ':' " +
-                    "+ #indicatorCode + ':' " +
+            key = "#provider.toUpperCase() + ':' + #indicatorCode + ':' + " +
+                    "(#countryCode == null ? 'GLOBAL' : #countryCode) + ':' + " +
                     "#startDate + ':' + #endDate"
     )
     public List<ExternalDataIndicatorResponse> fetchDataAndSave(
             String provider,
             String indicatorCode,
+            String countryCode,
             LocalDate startDate,
             LocalDate endDate
     ) {
@@ -51,6 +52,7 @@ public class ExternalDataService {
         validateRequest(
                 provider,
                 indicatorCode,
+                countryCode,
                 startDate,
                 endDate
         );
@@ -62,6 +64,7 @@ public class ExternalDataService {
         try {
             List<ExternalDataIndicatorResponse> responses = externalDataConnector.getData(
                     indicatorCode,
+                    countryCode,
                     startDate,
                     endDate
             );
@@ -71,9 +74,15 @@ public class ExternalDataService {
             return responses;
         } catch (Exception e) {
 
+            e.printStackTrace();
+
             return loadDataBaseFallBack(
-                    normalizedProvider, indicatorCode,
-                    startDate, endDate, e
+                    normalizedProvider,
+                    indicatorCode,
+                    countryCode,
+                    startDate,
+                    endDate,
+                    e
             );
 
         }
@@ -92,19 +101,21 @@ public class ExternalDataService {
     public List<ExternalDataIndicatorResponse> getStoredData(
             String provider,
             String indicatorCode,
+            String countryCode,
             LocalDate startDate,
             LocalDate endDate
     ) {
         validateRequest(
                 provider,
                 indicatorCode,
-                startDate,
+                countryCode, startDate,
                 endDate
         );
 
-        return externalIndicatorRepository.findByProviderAndIndicatorCodeAndObservationDateBetweenOrderByObservationDateAsc(
+        return externalIndicatorRepository.findByProviderAndIndicatorCodeAndCountryCodeAndObservationDateBetweenOrderByObservationDateAsc(
                 normalize(provider),
                 indicatorCode,
+                countryCode,
                 startDate,
                 endDate
         ).stream().map(this::toResponse).toList();
@@ -113,13 +124,15 @@ public class ExternalDataService {
     private List<ExternalDataIndicatorResponse> loadDataBaseFallBack(
             String provider,
             String indicatorCode,
+            String countryCode,
             LocalDate startDate,
             LocalDate endDate,
             Exception originalException
     ) {
-        List<ExternalIndicators> storedData = externalIndicatorRepository.findByProviderAndIndicatorCodeAndObservationDateBetweenOrderByObservationDateAsc(
+        List<ExternalIndicators> storedData = externalIndicatorRepository.findByProviderAndIndicatorCodeAndCountryCodeAndObservationDateBetweenOrderByObservationDateAsc(
                 provider,
                 indicatorCode,
+                countryCode,
                 startDate,
                 endDate
         );
@@ -141,18 +154,21 @@ public class ExternalDataService {
                 externalIndicators.getProvider(),
                 externalIndicators.getIndicatorCode(),
                 externalIndicators.getIndicatorName(),
+                externalIndicators.getCountryCode(),
                 externalIndicators.getObservationDate(),
                 externalIndicators.getValue(),
                 externalIndicators.getUnit(),
-                externalIndicators.getSource()
+                externalIndicators.getSource(),
+                externalIndicators.getFrequency()
         );
     }
 
     private void saveAll(List<ExternalDataIndicatorResponse> responses) {
         for (ExternalDataIndicatorResponse dto : responses) {
-            ExternalIndicators externalIndicators = externalIndicatorRepository.findByProviderAndIndicatorCodeAndObservationDate(
+            ExternalIndicators externalIndicators = externalIndicatorRepository.findByProviderAndIndicatorCodeAndCountryCodeAndObservationDate(
                             dto.provider(),
                             dto.indicatorCode(),
+                            dto.countryCode(),
                             dto.observationDate()
                     )
                     .orElseGet(ExternalIndicators::new);
@@ -161,9 +177,12 @@ public class ExternalDataService {
             externalIndicators.setIndicatorCode(dto.indicatorCode());
             externalIndicators.setObservationDate(dto.observationDate());
             externalIndicators.setIndicatorName(dto.indicatorName());
+            externalIndicators.setCountryCode(dto.countryCode());
             externalIndicators.setValue(dto.value());
             externalIndicators.setUnit(dto.unit());
             externalIndicators.setSource(dto.source());
+            externalIndicators.setFrequency(dto.frequency());
+
             externalIndicatorRepository.save(externalIndicators);
         }
     }
@@ -173,7 +192,7 @@ public class ExternalDataService {
         return provider.trim().toUpperCase(Locale.ROOT);
     }
 
-    private void validateRequest(String provider, String indicatorCode, LocalDate startDate, LocalDate endDate) {
+    private void validateRequest(String provider, String indicatorCode, String countryCode, LocalDate startDate, LocalDate endDate) {
 
         if (provider == null || provider.isEmpty()) {
             throw new IllegalArgumentException("provider is required");

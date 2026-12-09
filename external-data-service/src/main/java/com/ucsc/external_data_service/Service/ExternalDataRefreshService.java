@@ -11,14 +11,20 @@ public class ExternalDataRefreshService {
 
     private final ExternalDataService externalDataService;
     private final boolean enabled;
+    private final String countryCode;
 
     public ExternalDataRefreshService(
             ExternalDataService externalDataService,
-                                      @Value("${external-data.refresh.enabled:true}")
-                                      boolean enabled) {
+            @Value("${external-data.refresh.enabled:true}")
+            boolean enabled,
+
+            @Value("${external-data.refresh.country-code:LKA}")
+            String countryCode
+            ) {
 
         this.externalDataService = externalDataService;
         this.enabled = enabled;
+        this.countryCode = countryCode;
 
     }
 
@@ -41,6 +47,7 @@ public class ExternalDataRefreshService {
                 externalDataService.fetchDataAndSave(
                         "WORLD_BANK",
                         indicator,
+                        countryCode,
                         startDate,
                         endDate
                 );
