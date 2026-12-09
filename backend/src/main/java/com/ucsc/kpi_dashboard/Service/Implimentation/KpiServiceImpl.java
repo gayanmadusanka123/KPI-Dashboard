@@ -32,7 +32,7 @@ public class KpiServiceImpl implements KPIService {
     private final KpiCalculator kpiCalculator;
     private final KpiRepository kpiRepository;
 
-    private final KpiRepository kpiRepository;
+    //private final KpiRepository kpiRepository;
 
     @Override
     public List<KpiProfileDto> getAllKpiProfiles() {
