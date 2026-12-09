@@ -7,6 +7,8 @@ import com.ucsc.insight_service.Dto.AnomalyResultDto;
 import com.ucsc.insight_service.Dto.Enum.AnomalySeverity;
 import com.ucsc.insight_service.Dto.KpiActualDto;
 import com.ucsc.insight_service.Dto.KpiForeCastResponseDto;
+import com.ucsc.insight_service.Model.Anomaly;
+import com.ucsc.insight_service.Repository.AnomalyRepository;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;
@@ -24,6 +26,8 @@ public class AnomalyDetectionService {
     private final IQRDetector iQRDetector;
     private final ForecastDeviationDetector forecastDeviationDetector;
     private final AnomalySeverityClassifier anomalySeverityClassifier;
+
+    private final AnomalyRepository anomalyRepository;
 
     private final KpiMetaDataClient kpiMetaDataClient;
     private final ForecastClient forecastClient;
@@ -98,6 +102,34 @@ public class AnomalyDetectionService {
                         f.forecastDate().equals(actual.periodEnd()))
                 .findFirst()
                 .orElse(null);
+    }
+
+    public void saveAnomalies(List<AnomalyResultDto> anomalies) {
+        for(AnomalyResultDto anomaly : anomalies) {
+            boolean exists = anomalyRepository.existsByActualId(anomaly.actualId());
+
+            if(exists) {
+                continue;
+            }
+
+            Anomaly result = new Anomaly();
+
+            result.setKpiId(anomaly.kpiId());
+            result.setActualId(anomaly.actualId());
+            result.setPeriodStart(anomaly.periodStart());
+            result.setPeriodEnd(anomaly.periodEnd());
+            result.setActualValue(anomaly.actualValue());
+            result.setExpectedValue(anomaly.expectedValue());
+            result.setLowerBound(anomaly.lowerBound());
+            result.setUpperBound(anomaly.upperbound());
+            result.setZScore(anomaly.zScore());
+            result.setAnomalySeverity(anomaly.severity());
+
+            log.info("Saving anomaly {} ", result);
+            anomalyRepository.save(result);
+
+
+        }
     }
 
 
