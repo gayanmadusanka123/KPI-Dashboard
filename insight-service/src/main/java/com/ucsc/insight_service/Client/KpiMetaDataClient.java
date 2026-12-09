@@ -1,5 +1,6 @@
 package com.ucsc.insight_service.Client;
 
+import com.ucsc.insight_service.Dto.KpiMetaDataDto;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.core.ParameterizedTypeReference;
 import org.springframework.stereotype.Component;
@@ -9,20 +10,21 @@ import java.util.List;
 import java.util.UUID;
 
 @Component
-public class ActualHistoryClient {
+public class KpiMetaDataClient {
 
     private final RestClient restClient;
 
-    private String historyUrl;
-    public ActualHistoryClient(RestClient.Builder restClientBuilder,
-                               @Value("${kpi.service.actual.history}") String historyUrl) {
-        this.restClient =  restClientBuilder.baseUrl(historyUrl).build();
+    private String baseUrl;
+
+    public KpiMetaDataClient(RestClient.Builder restClientBuilder,
+                             @Value("${kpi.service.kpi}") String baseUrl) {
+        this.restClient = restClientBuilder.baseUrl(baseUrl).build();
     }
 
-    public List<ActualHistoryClient> getActualHistory(UUID kpiId) {
+    public List<KpiMetaDataDto> getActualHistory(UUID kpiId) {
 
-        return  restClient.get()
-                .uri("/observations/{kpiId}")
+        return restClient.get()
+                .uri("/{kpiId}/metadata")
                 .retrieve()
                 .body(new ParameterizedTypeReference<>() {
                 });

@@ -7,6 +7,7 @@ import java.util.UUID;
 public record KpiForeCastResponseDto(
         UUID kpiId,
         LocalDateTime forecastDate,
+        BigDecimal forecastValue,
         BigDecimal lowerBound,
         BigDecimal upperBound,
         String modelName,

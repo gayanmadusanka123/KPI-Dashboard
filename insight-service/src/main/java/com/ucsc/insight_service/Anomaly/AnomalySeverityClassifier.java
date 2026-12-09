@@ -6,7 +6,7 @@ import org.springframework.stereotype.Component;
 @Component
 public class AnomalySeverityClassifier {
 
-    public AnomalySeverity Classify(
+    public AnomalySeverity classify(
             double zScore,
             boolean iqrAnomaly,
             boolean forecastDeviation
@@ -14,6 +14,14 @@ public class AnomalySeverityClassifier {
     ){
         double absoluteZScore = Math.abs(zScore);
 
-        if(absoluteZScore)
+        if(absoluteZScore >= 4 || (absoluteZScore >= 3 && iqrAnomaly && forecastDeviation)) {
+            return AnomalySeverity.High;
+        }
+
+        if(absoluteZScore >= 3 ||(iqrAnomaly && forecastDeviation) ) {
+            return  AnomalySeverity.Medium;
+        }
+
+        return AnomalySeverity.Low;
     }
 }

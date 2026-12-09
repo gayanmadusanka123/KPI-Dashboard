@@ -3,7 +3,7 @@ package com.ucsc.insight_service.Dto;
 import java.math.BigDecimal;
 import java.util.UUID;
 
-public record KpiDto(
+public record KpiMetaDataDto(
         UUID id,
         String name,
         String description,

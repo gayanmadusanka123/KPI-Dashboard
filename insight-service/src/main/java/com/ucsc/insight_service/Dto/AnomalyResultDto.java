@@ -1,5 +1,7 @@
 package com.ucsc.insight_service.Dto;
 
+import com.ucsc.insight_service.Dto.Enum.AnomalySeverity;
+
 import java.math.BigDecimal;
 import java.time.LocalDate;
 import java.util.UUID;
@@ -13,9 +15,11 @@ public record AnomalyResultDto(
         BigDecimal expectedValue,
         BigDecimal lowerBound,
         BigDecimal upperbound,
-        BigDecimal zScore,
+        double zScore,
         boolean zScoreAnomaly,
         boolean iqrAnomaly,
-        boolean forecastDeviation
+        boolean forecastDeviation,
+        AnomalySeverity severity,
+        String explanation
 ) {
 }
