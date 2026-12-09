@@ -74,6 +74,8 @@ public class ExternalDataService {
             return responses;
         } catch (Exception e) {
 
+            e.printStackTrace();
+
             return loadDataBaseFallBack(
                     normalizedProvider,
                     indicatorCode,

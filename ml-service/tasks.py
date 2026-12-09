@@ -24,24 +24,6 @@ SPRING_BOOT_URL = os.getenv(
     "http://localhost:8081"
 )
 
-KPI_ID_MAP = {
-    "Revenue": "7b9e8400-e29b-41d4-a716-446655440000"
-}
-
-KPI_COLUMNS = ["Revenue"]
-
-SYNTHETIC_KPI_COLUMNS = [
-    'Traffic',
-    'Conversion',
-    'No of Conversions',
-    'Revenue',
-    'Operational Cost',
-    'Head Count',
-    'Defect Rate',
-    'On Time Delivery',
-    'CSAT'
-]
-
 def fetch_kpi_observations(kpi_id):
     """Fetch real historical observations from spring boot."""
 
