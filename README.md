@@ -25,3 +25,17 @@ GET http://localhost:8082/api/external-data/indicators?provider=FRED&indicatorCo
 US Federal Funds Effective Rate
 GET http://localhost:8082/api/external-data/indicators?provider=FRED&indicatorCode=FEDFUNDS&countryCode=USA&startDate=2020-01-01&endDate=2025-12-31
 
+To run the python services
+celery -A celery_app:celery_app worker --loglevel=INFO --pool=solo
+
+uv run celery -A celery_app:celery_app worker --loglevel=INFO --pool=solo
+
+python -c "from tasks import test_kpi_forecasting; result = test_kpi_forecasting.delay(); print('Task ID:', result.id); print('Result:', result.get(timeout=180))"
+
+uv run uvicorn api:app --reload --port 8000
+
+to run celery beat
+uv run celery -A celery_app:celery_app beat --loglevel=INFO
+
+Test without waiting until 2 AM
+uv run celery -A celery_app:celery_app call tasks.nightly_retraining_task
