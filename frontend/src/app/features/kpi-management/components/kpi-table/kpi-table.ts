@@ -1,4 +1,4 @@
-import { Component, EventEmitter, Input, OnChanges, Output, SimpleChanges } from '@angular/core';
+import { Component, EventEmitter, Input, OnChanges, OnInit, Output, SimpleChanges } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 
@@ -6,6 +6,8 @@ import { MatMenuModule } from '@angular/material/menu';
 import { MatIconModule } from '@angular/material/icon';
 import { MatButtonModule } from '@angular/material/button';
 import { Kpi } from '../../models/kpi.models';
+import { KpiLookupApiService } from '../../data-access/api/kpi-lookup-api.service';
+import { Department, KpiCategory } from '../../data-access/dto/lookup.dto';
 
 export type { Kpi } from '../../models/kpi.models';
 
@@ -18,7 +20,7 @@ export type { Kpi } from '../../models/kpi.models';
 })
 
 
-export class KpiTable implements OnChanges {
+export class KpiTable implements OnChanges, OnInit {
 
   @Input() kpis: Kpi[] = [];
   @Output() viewDetails = new EventEmitter<Kpi>();
@@ -26,6 +28,10 @@ export class KpiTable implements OnChanges {
   @Output() edit = new EventEmitter<Kpi>();
 
   filteredKpis: Kpi[] = [];
+  categories: KpiCategory[] = [];
+  departments: Department[] = [];
+  categoryLookupError: string | null = null;
+  departmentLookupError: string | null = null;
 
   searchText = '';
 
@@ -34,6 +40,19 @@ export class KpiTable implements OnChanges {
   selectedStatus = '';
   selectedKpi: Kpi | null = null;
   viewMode: 'table' | 'cards' = 'table';
+
+  constructor(private readonly lookupApi: KpiLookupApiService) {}
+
+  ngOnInit(): void {
+    this.lookupApi.getCategories().subscribe({
+      next: categories => this.categories = categories,
+      error: () => this.categoryLookupError = 'Unable to load KPI categories.'
+    });
+    this.lookupApi.getDepartments().subscribe({
+      next: departments => this.departments = departments,
+      error: () => this.departmentLookupError = 'Unable to load departments.'
+    });
+  }
 
   get onTrackCount(): number {
     return this.kpis.filter(kpi => kpi.status === 'On Track').length;
@@ -77,7 +96,7 @@ export class KpiTable implements OnChanges {
 
       const matchesDepartment =
         !this.selectedDepartment ||
-        kpi.dept === this.selectedDepartment;
+        kpi.department === this.selectedDepartment;
 
       const matchesStatus =
         !this.selectedStatus ||

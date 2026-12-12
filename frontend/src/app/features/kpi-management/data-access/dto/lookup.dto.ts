@@ -1,18 +1,9 @@
 import { KpiActiveStatus } from '../../models/kpi.models';
 
-export interface KpiCategoryDto {
-  id: string;
-  name: string;
-  description: string | null;
-  status: KpiActiveStatus;
-}
+export type KpiCategory = string;
 
-export interface DepartmentDto {
-  id: string;
-  name: string;
-  description: string | null;
-  status: KpiActiveStatus;
-}
+export type Department = string;
+
 
 export interface UserDto {
   id: string;
@@ -20,5 +11,5 @@ export interface UserDto {
   email: string;
   role: string | null;
   status: KpiActiveStatus | null;
-  departmentId: string | null;
+  department: Department | null;
 }

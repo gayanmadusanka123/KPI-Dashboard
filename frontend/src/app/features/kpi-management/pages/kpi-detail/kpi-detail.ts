@@ -98,8 +98,8 @@ export class KpiDetail implements OnInit, OnDestroy {
       this.facade.updateKpi(this.kpi.id, {
         name: result.kpiData['kpiName'] ?? '',
         description: result.kpiData['description'] || null,
-        categoryId: result.kpiData['categoryId'] || null,
-        departmentId: result.kpiData['departmentId'] || null,
+        category: result.kpiData['category'] || null,
+        department: result.kpiData['department'] || null,
         ownerId: result.kpiData['ownerId'] || null,
         dataSource: result.kpiData['dataSource'] || null,
         measurementUnit: result.kpiData['measurementUnit'] || null,

@@ -3,18 +3,18 @@ import { HttpClient } from '@angular/common/http';
 import { Observable } from 'rxjs';
 
 import { API_URL } from '../../../../core/http/api-url';
-import { DepartmentDto, KpiCategoryDto, UserDto } from '../dto/lookup.dto';
+import { Department, KpiCategory, UserDto } from '../dto/lookup.dto';
 
 @Injectable({ providedIn: 'root' })
 export class KpiLookupApiService {
   constructor(private readonly http: HttpClient) {}
 
-  getCategories(): Observable<KpiCategoryDto[]> {
-    return this.http.get<KpiCategoryDto[]>(`${API_URL}/api/kpi-categories`);
+  getCategories(): Observable<KpiCategory[]> {
+    return this.http.get<KpiCategory[]>(`${API_URL}/api/kpi-categories`);
   }
 
-  getDepartments(): Observable<DepartmentDto[]> {
-    return this.http.get<DepartmentDto[]>(`${API_URL}/api/departments`);
+  getDepartments(): Observable<Department[]> {
+    return this.http.get<Department[]>(`${API_URL}/api/departments`);
   }
 
   getUsers(): Observable<UserDto[]> {

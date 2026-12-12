@@ -146,7 +146,7 @@ export class Analytics implements OnInit {
         return {
           kpiId: kpi.id,
           kpiName: kpi.name,
-          department: kpi.dept || 'Unassigned',
+          department: kpi.department || 'Unassigned',
           latestScore: latestPeriod?.performanceScore ?? null,
           latestStatus: latestPeriod?.status ?? null,
           latestTrend: latestPeriod?.trendDirection ?? null

@@ -5,10 +5,8 @@ export interface KpiDto {
   kpiCode: string;
   name: string;
   description: string | null;
-  categoryId: string | null;
-  categoryName: string | null;
-  departmentId: string | null;
-  departmentName: string | null;
+  category: string | null;
+  department: string | null;
   ownerId: string | null;
   ownerName: string | null;
   dataSource: string | null;
@@ -26,8 +24,8 @@ export interface KpiDto {
 export interface KpiRequestDto {
   name: string;
   description?: string | null;
-  categoryId?: string | null;
-  departmentId?: string | null;
+  category?: string | null;
+  department?: string | null;
   ownerId?: string | null;
   dataSource?: string | null;
   measurementUnit?: string | null;

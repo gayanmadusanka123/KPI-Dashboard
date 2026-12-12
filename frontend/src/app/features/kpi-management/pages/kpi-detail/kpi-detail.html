@@ -23,7 +23,7 @@
       <span class="badge" [ngClass]="getStatusClass(kpi.status)"><span class="dot"></span>{{ kpi.status }}</span>
       <strong>{{ kpi.score }}<small> score</small></strong>
     </div>
-    <div class="overview-card"><span class="card-label">Department</span><strong>{{ kpi.dept }}</strong><span>{{ kpi.frequency }} reporting</span></div>
+    <div class="overview-card"><span class="card-label">Department</span><strong>{{ kpi.department }}</strong><span>{{ kpi.frequency }} reporting</span></div>
     <div class="overview-card"><span class="card-label">Current target</span><strong>{{ kpi.target }}</strong><span>Target value</span></div>
     <div class="overview-card"><span class="card-label">Current actual</span><strong>{{ kpi.actual }}</strong><span>Latest reported value</span></div>
   </section>

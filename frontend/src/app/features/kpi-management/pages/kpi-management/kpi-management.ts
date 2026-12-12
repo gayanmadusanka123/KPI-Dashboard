@@ -65,8 +65,8 @@ export class KpiManagement implements OnInit {
       const data = result.kpiData;
       const request = mapKpiFormToRequest({
         name: data['kpiName'] ?? '',
-        categoryId: data['categoryId'] || null,
-        departmentId: data['departmentId'] || null,
+        category: data['category'] || null,
+        department: data['department'] || null,
         ownerId: data['ownerId'] || null,
         description: data['description'] ?? '',
         dataSource: data['dataSource'] ?? '',
@@ -117,8 +117,8 @@ export class KpiManagement implements OnInit {
   private toKpiRequest(data: Record<string, string>) {
     return mapKpiFormToRequest({
       name: data['kpiName'] ?? '',
-      categoryId: data['categoryId'] || null,
-      departmentId: data['departmentId'] || null,
+      category: data['category'] || null,
+      department: data['department'] || null,
       ownerId: data['ownerId'] || null,
       description: data['description'] ?? '',
       dataSource: data['dataSource'] ?? '',

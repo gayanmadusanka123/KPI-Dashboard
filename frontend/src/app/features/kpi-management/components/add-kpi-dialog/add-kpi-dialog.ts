@@ -3,7 +3,7 @@ import { CommonModule } from '@angular/common';
 import { MAT_DIALOG_DATA, MatDialogRef } from '@angular/material/dialog';
 import { FormBuilder, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
 import { KpiLookupApiService } from '../../data-access/api/kpi-lookup-api.service';
-import { DepartmentDto, KpiCategoryDto, UserDto } from '../../data-access/dto/lookup.dto';
+import { Department, KpiCategory, UserDto } from '../../data-access/dto/lookup.dto';
 import { Kpi, KpiDetails } from '../../models/kpi.models';
 import { ReportingPeriodOption } from '../../models/kpi-form.models';
 
@@ -21,8 +21,8 @@ export class AddKpiDialog implements OnInit {
   kpiForm!: FormGroup;
   submitted = false;
   currentStep = 1;
-  categories: KpiCategoryDto[] = [];
-  departments: DepartmentDto[] = [];
+  categories: KpiCategory[] = [];
+  departments: Department[] = [];
   users: UserDto[] = [];
   lookupError: string | null = null;
   periodOptions: ReportingPeriodOption[] = [];
@@ -158,9 +158,9 @@ export class AddKpiDialog implements OnInit {
         ]
       ],
 
-      categoryId: ['', Validators.required],
+      category: ['', Validators.required],
 
-      departmentId: ['', Validators.required],
+      department: ['', Validators.required],
 
       ownerId: ['', Validators.required],
 
@@ -207,11 +207,11 @@ export class AddKpiDialog implements OnInit {
 
     if (this.mode === 'create' || this.mode === 'edit') {
       this.lookupApi.getCategories().subscribe({
-        next: categories => this.categories = categories.filter(item => item.status === 'ACTIVE'),
+        next: categories => this.categories = categories,
         error: () => this.lookupError = 'Unable to load KPI categories.'
       });
       this.lookupApi.getDepartments().subscribe({
-        next: departments => this.departments = departments.filter(item => item.status === 'ACTIVE'),
+        next: departments => this.departments = departments,
         error: () => this.lookupError = 'Unable to load departments.'
       });
       this.lookupApi.getUsers().subscribe({
@@ -223,8 +223,8 @@ export class AddKpiDialog implements OnInit {
     if (this.mode === 'edit' && this.selectedKpi) {
       this.kpiForm.patchValue({
         kpiName: this.selectedKpi.name,
-        categoryId: this.selectedKpi.categoryId ?? '',
-        departmentId: this.selectedKpi.departmentId ?? '',
+        category: this.selectedKpi.category ?? '',
+        department: this.selectedKpi.department ?? '',
         ownerId: this.selectedKpi.ownerId ?? '',
         description: this.selectedKpi.description ?? '',
         dataSource: this.selectedKpi.dataSource ?? '',
@@ -338,8 +338,8 @@ export class AddKpiDialog implements OnInit {
 
     if (
       this.f['kpiName'].invalid ||
-      this.f['categoryId'].invalid ||
-      this.f['departmentId'].invalid ||
+      this.f['category'].invalid ||
+      this.f['department'].invalid ||
       this.f['ownerId'].invalid ||
       this.f['measurementUnit'].invalid ||
       this.f['reportingFrequency'].invalid

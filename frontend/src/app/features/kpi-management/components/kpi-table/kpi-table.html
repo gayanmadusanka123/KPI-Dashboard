@@ -87,36 +87,28 @@
         <select class="select" [(ngModel)]="selectedCategory" (change)="filterKpis()">
 
             <option value="">All Categories</option>
-
-            <option>Financial</option>
-
-            <option>Customer</option>
-
-            <option>Operations</option>
-
-            <option>People</option>
-
-            <option>Growth</option>
+            @for (category of categories; track category) {
+                <option [value]="category">{{ category }}</option>
+            }
 
         </select>
+
+        @if (categoryLookupError) {
+            <span class="filter-error" role="alert">{{ categoryLookupError }}</span>
+        }
 
         <select class="select" [(ngModel)]="selectedDepartment" (change)="filterKpis()">
 
             <option value="">All Departments</option>
-
-            <option>Sales</option>
-
-            <option>CX</option>
-
-            <option>People Ops</option>
-
-            <option>Manufacturing</option>
-
-            <option>Marketing</option>
-
-            <option>Logistics</option>
+            @for (department of departments; track department) {
+                <option [value]="department">{{ department }}</option>
+            }
 
         </select>
+
+        @if (departmentLookupError) {
+            <span class="filter-error" role="alert">{{ departmentLookupError }}</span>
+        }
 
         <select class="select" [(ngModel)]="selectedStatus" (change)="filterKpis()">
 
@@ -399,9 +391,9 @@
 
             <span class="card-tag">{{ kpi.category }}</span>
 
-            @if(kpi.dept) {
+            @if(kpi.department) {
 
-            <span class="card-tag">{{ kpi.dept }}</span>
+            <span class="card-tag">{{ kpi.department }}</span>
 
             }
 

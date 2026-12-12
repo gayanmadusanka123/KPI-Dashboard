@@ -4,8 +4,8 @@ export type KpiSortDirection = 'asc' | 'desc';
 
 export interface KpiFilters {
   search: string;
-  categoryId: string | null;
-  departmentId: string | null;
+  category: string | null;
+  department: string | null;
   ownerId: string | null;
   status: KpiActiveStatus | null;
   performanceStatus: KpiStatus | null;
@@ -17,8 +17,8 @@ export interface KpiFilters {
 
 export const DEFAULT_KPI_FILTERS: KpiFilters = {
   search: '',
-  categoryId: null,
-  departmentId: null,
+  category: null,
+  department: null,
   ownerId: null,
   status: null,
   performanceStatus: null,

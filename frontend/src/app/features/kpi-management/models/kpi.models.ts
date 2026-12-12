@@ -29,7 +29,7 @@ export interface Kpi {
   code?: string;
   name: string;
   category: string;
-  dept: string;
+  department: string;
   owner: string;
   frequency: string;
   target: string;
@@ -50,8 +50,6 @@ export interface Kpi {
 export type KpiActiveStatus = 'ACTIVE' | 'INACTIVE' | 'ARCHIVED';
 
 export interface KpiDetails extends Kpi {
-  categoryId?: string | null;
-  departmentId?: string | null;
   ownerId?: string | null;
   createdAt?: string;
   updatedAt?: string;

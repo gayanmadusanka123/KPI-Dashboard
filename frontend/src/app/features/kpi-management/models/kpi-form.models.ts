@@ -2,8 +2,8 @@ import { KpiActiveStatus, KpiDirection, DataConfidence } from './kpi.models';
 
 export interface CreateKpiFormValue {
   name: string;
-  categoryId: string | null;
-  departmentId: string | null;
+  category: string | null;
+  department: string | null;
   ownerId: string | null;
   description: string;
   dataSource: string;
