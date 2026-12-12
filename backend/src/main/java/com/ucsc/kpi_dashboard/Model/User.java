@@ -1,5 +1,6 @@
 package com.ucsc.kpi_dashboard.Model;
 
+import com.ucsc.kpi_dashboard.Domain.DepartmentType;
 import com.ucsc.kpi_dashboard.Domain.UserRole;
 import com.ucsc.kpi_dashboard.Domain.ActiveStatus;
 import jakarta.persistence.*;
@@ -40,9 +41,9 @@ public class User {
     @Column(nullable = false)
     private UserRole role;
 
-    @ManyToOne
-    @JoinColumn(name = "department_id")
-    private Department department;
+    @Enumerated(EnumType.STRING)
+    @Column(name = "department")
+    private DepartmentType department;
 
     @Enumerated(EnumType.STRING)
     @Column(nullable = false)

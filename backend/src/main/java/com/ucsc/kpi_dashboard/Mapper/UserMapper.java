@@ -14,11 +14,7 @@ public class UserMapper {
         userDto.setRole(savedUser.getRole());
         userDto.setStatus(savedUser.getStatus());
 
-        userDto.setDepartmentId(
-                savedUser.getDepartment() != null
-                        ? savedUser.getDepartment().getId()
-                        : null
-        );
+        userDto.setDepartment(savedUser.getDepartment());
         userDto.setCreatedAt(savedUser.getCreatedAt());
         userDto.setUpdatedAt(savedUser.getUpdatedAt());
         userDto.setLastLogin(savedUser.getLastLogin());
@@ -33,6 +29,7 @@ public class UserMapper {
         user.setEmail(userDto.getEmail());
         user.setRole(userDto.getRole());
         user.setStatus(userDto.getStatus());
+        user.setDepartment(userDto.getDepartment());
 
         user.setCreatedAt(userDto.getCreatedAt());
         user.setUpdatedAt(userDto.getUpdatedAt());

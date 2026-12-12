@@ -1,6 +1,9 @@
 package com.ucsc.kpi_dashboard.Payload.Dto;
 
 import com.ucsc.kpi_dashboard.Domain.ActiveStatus;
+import com.ucsc.kpi_dashboard.Domain.DepartmentType;
+import com.ucsc.kpi_dashboard.Domain.KpiCategory;
+
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
 import lombok.Data;
@@ -15,9 +18,9 @@ public class KpiRequestDto {
 
     private String description;
 
-    private UUID categoryId;
+    private KpiCategory category;
 
-    private UUID departmentId;
+    private DepartmentType department;
 
     private UUID ownerId;
 

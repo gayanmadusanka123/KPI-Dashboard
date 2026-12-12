@@ -1,6 +1,7 @@
 package com.ucsc.kpi_dashboard.Payload.Dto;
 
 import com.ucsc.kpi_dashboard.Domain.ActiveStatus;
+import com.ucsc.kpi_dashboard.Domain.DepartmentType;
 import com.ucsc.kpi_dashboard.Domain.UserRole;
 import jakarta.validation.constraints.Email;
 import jakarta.validation.constraints.NotBlank;
@@ -34,7 +35,7 @@ public class UserDto {
     @NotNull(groups = SignupValidation.class)
     private UserRole role;
     private ActiveStatus status;
-    private UUID departmentId;
+    private DepartmentType department;
 
     private LocalDateTime createdAt;
     private LocalDateTime updatedAt;

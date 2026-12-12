@@ -2,14 +2,10 @@ package com.ucsc.kpi_dashboard.Service.Implimentation;
 
 import com.ucsc.kpi_dashboard.Mapper.KpiManagementMapper;
 import com.ucsc.kpi_dashboard.Domain.ActiveStatus;
-import com.ucsc.kpi_dashboard.Model.Department;
 import com.ucsc.kpi_dashboard.Model.Kpi;
-import com.ucsc.kpi_dashboard.Model.KpiCategory;
 import com.ucsc.kpi_dashboard.Model.User;
 import com.ucsc.kpi_dashboard.Payload.Dto.KpiDto;
 import com.ucsc.kpi_dashboard.Payload.Dto.KpiRequestDto;
-import com.ucsc.kpi_dashboard.Repository.DepartmentRepository;
-import com.ucsc.kpi_dashboard.Repository.KpiCategoryRepository;
 import com.ucsc.kpi_dashboard.Repository.KpiRepository;
 import com.ucsc.kpi_dashboard.Repository.UserRepository;
 import com.ucsc.kpi_dashboard.Service.KPIManagementService;
@@ -29,8 +25,6 @@ import java.util.UUID;
 public class KPIManagementServiceImpl implements KPIManagementService {
 
     private final KpiRepository kpiRepository;
-    private final KpiCategoryRepository kpiCategoryRepository;
-    private final DepartmentRepository departmentRepository;
     private final UserRepository userRepository;
 
     @Override
@@ -41,8 +35,8 @@ public class KPIManagementServiceImpl implements KPIManagementService {
         kpi.setKpiCode(generateKpiCode());
         kpi.setName(requestDto.getName());
         kpi.setDescription(requestDto.getDescription());
-        kpi.setCategory(resolveCategory(requestDto.getCategoryId()));
-        kpi.setDepartment(resolveDepartment(requestDto.getDepartmentId()));
+        kpi.setCategory(requestDto.getCategory());
+        kpi.setDepartment(requestDto.getDepartment());
         kpi.setOwner(resolveOwner(requestDto.getOwnerId()));
         kpi.setDataSource(requestDto.getDataSource());
         kpi.setMeasurementUnit(requestDto.getMeasurementUnit());
@@ -89,8 +83,8 @@ public class KPIManagementServiceImpl implements KPIManagementService {
 
         kpi.setName(requestDto.getName());
         kpi.setDescription(requestDto.getDescription());
-        kpi.setCategory(resolveCategory(requestDto.getCategoryId()));
-        kpi.setDepartment(resolveDepartment(requestDto.getDepartmentId()));
+        kpi.setCategory(requestDto.getCategory());
+        kpi.setDepartment(requestDto.getDepartment());
         kpi.setOwner(resolveOwner(requestDto.getOwnerId()));
         kpi.setDataSource(requestDto.getDataSource());
         kpi.setMeasurementUnit(requestDto.getMeasurementUnit());
@@ -125,27 +119,7 @@ public class KPIManagementServiceImpl implements KPIManagementService {
                 .toUpperCase();
     }
 
-    private KpiCategory resolveCategory(UUID categoryId) {
-        if (categoryId == null) {
-            return null;
-        }
 
-        return kpiCategoryRepository.findById(categoryId)
-                .orElseThrow(() -> new ResourceNotFoundException(
-                        "KPI Category not found with id: " + categoryId
-                ));
-    }
-
-    private Department resolveDepartment(UUID departmentId) {
-        if (departmentId == null) {
-            return null;
-        }
-
-        return departmentRepository.findById(departmentId)
-                .orElseThrow(() -> new ResourceNotFoundException(
-                        "Department not found with id: " + departmentId
-                ));
-    }
 
     private User resolveOwner(UUID ownerId) {
         if (ownerId == null) {

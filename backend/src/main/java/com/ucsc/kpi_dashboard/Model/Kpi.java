@@ -1,6 +1,8 @@
 package com.ucsc.kpi_dashboard.Model;
 
 import com.ucsc.kpi_dashboard.Domain.ActiveStatus;
+import com.ucsc.kpi_dashboard.Domain.DepartmentType;
+import com.ucsc.kpi_dashboard.Domain.KpiCategory;
 import jakarta.persistence.*;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
@@ -34,13 +36,13 @@ public class Kpi {
 
     private String description;
 
-    @ManyToOne
-    @JoinColumn(name = "category_id")
+    @Enumerated(EnumType.STRING)
+    @Column(name = "category")
     private KpiCategory category;
 
-    @ManyToOne
-    @JoinColumn(name = "department_id")
-    private Department department;
+    @Enumerated(EnumType.STRING)
+    @Column(name = "department")
+    private DepartmentType department;
 
     @ManyToOne
     @JoinColumn(name = "owner_id")

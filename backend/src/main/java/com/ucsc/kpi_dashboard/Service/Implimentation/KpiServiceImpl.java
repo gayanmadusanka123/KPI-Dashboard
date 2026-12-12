@@ -32,7 +32,7 @@ public class KpiServiceImpl implements KPIService {
     private final KpiCalculator kpiCalculator;
     private final KpiRepository kpiRepository;
 
-    private final KpiRepository kpiRepository;
+    //private final KpiRepository kpiRepository;
 
     @Override
     public List<KpiProfileDto> getAllKpiProfiles() {
@@ -96,8 +96,8 @@ public class KpiServiceImpl implements KPIService {
                 kpi.getKpiCode(),
                 kpi.getName(),
                 kpi.getDescription(),
-                kpi.getCategory() != null ? kpi.getCategory().getName() : null,
-                kpi.getDepartment() != null ? kpi.getDepartment().getName() : null,
+                kpi.getCategory() != null ? kpi.getCategory().name() : null,
+                kpi.getDepartment() != null ? kpi.getDepartment().name() : null,
                 kpi.getMeasurementUnit(),
                 kpi.getReportingFrequency(),
                 kpi.getDirectionOfGood(),

@@ -1,6 +1,8 @@
 package com.ucsc.kpi_dashboard.Payload.Dto;
 
 import com.ucsc.kpi_dashboard.Domain.ActiveStatus;
+import com.ucsc.kpi_dashboard.Domain.DepartmentType;
+import com.ucsc.kpi_dashboard.Domain.KpiCategory;
 import lombok.Data;
 
 import java.time.LocalDateTime;
@@ -13,10 +15,8 @@ public class KpiDto {
     private String kpiCode;
     private String name;
     private String description;
-    private UUID categoryId;
-    private String categoryName;
-    private UUID departmentId;
-    private String departmentName;
+    private KpiCategory category;
+    private DepartmentType department;
     private UUID ownerId;
     private String ownerName;
     private String dataSource;

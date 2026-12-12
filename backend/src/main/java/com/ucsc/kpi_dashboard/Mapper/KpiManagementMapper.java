@@ -14,27 +14,9 @@ public class KpiManagementMapper {
         dto.setName(kpi.getName());
         dto.setDescription(kpi.getDescription());
 
-        dto.setCategoryId(
-                kpi.getCategory() != null
-                        ? kpi.getCategory().getId()
-                        : null
-        );
-        dto.setCategoryName(
-                kpi.getCategory() != null
-                        ? kpi.getCategory().getName()
-                        : null
-        );
+        dto.setCategory(kpi.getCategory());
 
-        dto.setDepartmentId(
-                kpi.getDepartment() != null
-                        ? kpi.getDepartment().getId()
-                        : null
-        );
-        dto.setDepartmentName(
-                kpi.getDepartment() != null
-                        ? kpi.getDepartment().getName()
-                        : null
-        );
+        dto.setDepartment(kpi.getDepartment());
 
         dto.setOwnerId(
                 kpi.getOwner() != null
